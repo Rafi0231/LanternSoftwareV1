@@ -1,0 +1,91 @@
+.mission {
+  position: relative;
+  padding: var(--section-pad) 24px;
+  background: transparent;
+}
+
+.mission::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300px;
+  background: linear-gradient(to bottom, var(--black), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mission__inner {
+  position: relative;
+  z-index: 1;
+  /* Left-aligned instead of centered */
+  max-width: 900px;
+  margin: 0;
+  margin-left: clamp(32px, 8vw, 120px);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.mission__label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.70;
+  display: block;
+}
+
+.mission__statement {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 3.1vw, 2.7rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--text-primary);
+  border-left: 2px solid rgba(200,169,110,0.30);
+  padding-left: 32px;
+}
+
+.mission__statement em {
+  font-style: italic;
+  color: var(--lavender);
+}
+
+.mission__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-left: 1px solid rgba(196,168,240,0.15);
+  padding-left: 32px;
+}
+
+.mission__body p {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+.mission__body p em {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.mission__sig {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(200,169,110,0.55);
+  margin-top: 8px;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .mission__inner {
+    margin-left: 24px;
+  }
+}

@@ -1,0 +1,264 @@
+/* ── FOUNDER ── */
+.founder {
+  position: relative;
+  padding: var(--section-pad) 24px;
+  background: transparent;
+}
+
+.founder__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.founder__eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,0.60);
+  display: block;
+}
+
+.founder__letter {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.founder__salaam {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 3.1vw, 2.7rem);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.founder__letter p {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.founder__letter p em {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.founder__sig {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: rgba(200,169,110,0.65);
+  margin-top: 12px;
+  display: block;
+}
+
+.founder__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── CONTACT ── */
+.contact {
+  position: relative;
+  padding: var(--section-pad) 24px;
+  background: transparent;
+}
+
+/* Background image */
+.contact__bg {
+  position: absolute;
+  inset: 0;
+  /*background-image: url('/LS_BG.jpg');*/
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* .contact__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 10, 0.55);
+} */
+
+.contact__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.contact__header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact__label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.65;
+}
+
+.contact__heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 3.1vw, 2.7rem);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.contact__heading em {
+  font-style: italic;
+  color: var(--lavender);
+  opacity: 0.80;
+}
+
+.contact__sub {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-dim);
+  max-width: 420px;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact__field-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.contact__input {
+  background: rgba(12,9,22,0.60);
+  border: 1px solid rgba(196,168,240,0.14);
+  border-radius: 2px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  width: 100%;
+  resize: none;
+}
+
+.contact__input::placeholder {
+  color: rgba(196,168,240,0.22);
+}
+
+.contact__input:focus {
+  border-color: rgba(196,168,240,0.38);
+}
+
+.contact__textarea {
+  min-height: 140px;
+}
+
+.contact__error {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: rgba(255,120,120,0.75);
+}
+
+.contact__submit {
+  align-self: flex-start;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--off-white);
+  background: transparent;
+  border: 1px solid rgba(237,232,247,0.22);
+  border-radius: 2px;
+  padding: 13px 34px;
+  cursor: pointer;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.contact__submit:hover:not(:disabled) {
+  background: rgba(237,232,247,0.06);
+  border-color: rgba(237,232,247,0.50);
+  color: var(--white);
+}
+
+.contact__submit--sending {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.contact__thanks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact__thanks p {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--lavender);
+}
+
+.contact__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(196,168,240,0.08);
+  padding-top: 28px;
+}
+
+.contact__footer p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.70rem;
+  letter-spacing: 0.10em;
+  color: var(--text-dim);
+}
+
+.contact__footer-verse {
+  font-family: 'Amiri', Georgia, serif;
+  font-size: 1rem;
+  direction: rtl;
+  color: rgba(200,169,110,0.25);
+}

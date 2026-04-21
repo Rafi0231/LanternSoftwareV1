@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+:root {
+  --black:          #08060a;
+  --deep-purple:    #0e0a18;
+  --dark-purple:    #1a0f2e;
+  --mid-purple:     #3d1f6e;
+  --light-purple:   #9b6fd4;
+  --lavender:       #c4a8f0;
+  --gold:           #c8a96e;
+  --gold-soft:      #e8d5a8;
+  --off-white:      #ede8f7;
+  --white:          #faf8ff;
+  --text-primary:   rgba(237,232,247,0.92);
+  --text-secondary: rgba(237,232,247,0.65);
+  --text-dim:       rgba(237,232,247,0.40);
+  --font-display:   'Cormorant Garamond', Georgia, serif;
+  --font-body:      'EB Garamond', Georgia, serif;
+  --font-ui:        'Barlow Condensed', sans-serif;
+  --section-pad:    clamp(80px, 12vw, 160px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/LS_BG.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 0.30;
+  pointer-events: none;
+  z-index: -1;
+}
+
+main section {
+  min-height: 100vh;
+  position: relative;
+}
