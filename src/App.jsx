@@ -7,6 +7,7 @@ import Contact from './components/Contact'
 export default function App() {
   return (
     <div className="app">
+      <div className="bg-fixed" />
       <Navbar />
       <main>
         <section id="hero">
