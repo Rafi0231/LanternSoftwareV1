@@ -1,67 +1,59 @@
-import ShinyText from './ShinyText'
-import Grainient from './Grainient'
+import { useEffect, useRef } from 'react'
 import './Hero.css'
 
+const links = [
+  { label: 'Catalog',   href: '#catalog' },
+  { label: 'Manifesto', href: '#manifesto' },
+  { label: 'Contact',   href: '#contact', large: true },
+]
+
 export default function Hero() {
+  const heroRef = useRef(null)
+
+  // Drive the scroll fade: --hero-progress goes 0 → 1 as the hero scrolls out
+  useEffect(() => {
+    const hero = heroRef.current
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const progress = Math.min(Math.max(window.scrollY / hero.offsetHeight, 0), 1)
+      hero.style.setProperty('--hero-progress', progress.toFixed(3))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
   return (
-    <div className="hero">
-      <Grainient
-        color1="#867628"
-        color2="#450878"
-        color3="#0c0c0e"
-        timeSpeed={0.25}
-        colorBalance={0}
-        warpStrength={1}
-        warpFrequency={5}
-        warpSpeed={2}
-        warpAmplitude={50}
-        blendAngle={0}
-        blendSoftness={0.05}
-        rotationAmount={500}
-        noiseScale={2}
-        grainAmount={0.1}
-        grainScale={2}
-        grainAnimated={false}
-        contrast={1.5}
-        gamma={1}
-        saturation={1}
-        centerX={0}
-        centerY={0}
-        zoom={0.9}
-      />
-      <div className="hero__overlay" />
-      <div className="hero__content">
-        <div className="hero__ornament">
-          <span className="hero__ornament-line" />
-          <span className="hero__ornament-symbol">❖ ✦ ❖</span>
-          <span className="hero__ornament-line" />
-        </div>
-        <ShinyText
-          text="لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا"
-          speed={6}
-          color="#ede8f7"
-          shineColor="#f5f0e8"
-          spread={80}
-          className="hero__arabic"
-        />
-        <ShinyText
-          text='"Do not worry; Allah is certainly with us."'
-          speed={8}
-          color="#c4a8f0"
-          shineColor="#ede8f7"
-          spread={90}
-          className="hero__translation"
-        />
-        <div className="hero__ornament">
-          <span className="hero__ornament-line" />
-          <span className="hero__ornament-symbol">❖ ✦ ❖</span>
-          <span className="hero__ornament-line" />
-        </div>
-        <p className="hero__surah">Surah At-Tawbah · 9:40</p>
-      </div>
-      <div className="hero__scroll">
-        <span />
-      </div>
+    <div className="hero" ref={heroRef}>
+      <div className="hero__bg" />
+
+      <a className="hero__logo" href="#hero" aria-label="Lantern Software home">
+        <img src="/lantern-logo.png" alt="Lantern Software" width="223" height="103" />
+      </a>
+
+      <h1 className="hero__title">Your North Star</h1>
+      <p className="hero__subtitle">Software built for Muslims</p>
+
+      <nav className="hero__nav" aria-label="Primary">
+        {links.map(({ label, href, large }) => (
+          <a
+            key={href}
+            href={href}
+            className={`hero__link ${large ? 'hero__link--large' : ''}`}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
     </div>
   )
 }

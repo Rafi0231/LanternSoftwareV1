@@ -1,0 +1,30 @@
+/*
+  Shows only the crescent: the left 32% of the full logo lockup.
+  Sized so the crescent spans a 120px title's cap height to its baseline.
+*/
+.mark {
+  display: block;
+  width: calc(77 * var(--u));
+  aspect-ratio: 169 / 244;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+.mark img {
+  display: block;
+  width: calc(100% / 0.32);
+  height: 100%;
+  max-width: none;
+}
+
+.mark--light {
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .mark {
+    order: -3;
+    width: 30px;
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,129 @@
+/* Dark section: deep umber from the arches' shadows, bone text */
+.tone-dark {
+  background: var(--grain), var(--umber-deep);
+  padding-block: clamp(72px, 9cqw, 136px);
+}
+
+.founder__letter {
+  font-size: calc(28 * var(--u));
+  line-height: calc(40 * var(--u));
+  color: var(--bone);
+}
+
+.founder__letter .gap {
+  margin-top: calc(40 * var(--u));
+}
+
+/* Figma: taupe mat 427 × 453, photo 340 × 332 inset at (44, 61) */
+.founder__portrait {
+  height: calc(453 * var(--u));
+  background: var(--taupe);
+}
+
+.founder__photo {
+  position: absolute;
+  left: calc(44 * var(--u));
+  top: calc(61 * var(--u));
+  width: calc(340 * var(--u));
+  height: calc(332 * var(--u));
+  overflow: hidden;
+}
+
+.founder__photo img {
+  position: absolute;
+  left: -47.11%;
+  top: -43.07%;
+  width: 186.27%;
+  height: 143.07%;
+  max-width: none;
+}
+
+.founder__sig {
+  font-size: calc(30 * var(--u));
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: var(--bone);
+}
+
+.founder__role {
+  font-size: calc(16.5 * var(--u));
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.founder__salaam {
+  font-style: italic;
+}
+
+.founder__aside .t-tag {
+  color: var(--taupe);
+}
+
+.founder__aside-text {
+  margin-top: calc(14 * var(--u));
+  font-size: calc(24 * var(--u));
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--bone);
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .founder__title {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .founder__portrait {
+    order: -1;
+    position: relative;
+    align-self: center;
+    width: min(78%, 320px);
+    height: auto;
+    aspect-ratio: 427 / 453;
+    margin-bottom: 40px;
+  }
+
+  .founder__title {
+    order: -2;
+    margin-bottom: 32px;
+  }
+
+  .founder__photo {
+    left: 10.3%;
+    top: 13.47%;
+    width: 79.63%;
+    height: 73.29%;
+  }
+
+  .founder__aside {
+    order: -1;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .founder__aside-text {
+    margin-top: 8px;
+    font-size: 1.05rem;
+  }
+
+  .founder__letter {
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+
+  .founder__letter .gap {
+    margin-top: 1lh;
+  }
+
+  .founder__sig {
+    margin-top: 32px;
+    font-size: 1.4rem;
+  }
+
+  .founder__role {
+    margin-top: 8px;
+    font-size: 0.72rem;
+  }
+}

@@ -1,125 +1,268 @@
+/*
+  Layout mirrors the Figma "Lantern-Landing" frame (1512 × 865).
+  --u is one Figma pixel, scaled so the whole frame fits the viewport.
+*/
 .hero {
+  --u: min(calc(100vw / 1512), calc(100vh / 865));
+  --hero-progress: 0;
   position: relative;
   width: 100%;
   height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 100svh;
   overflow: hidden;
-  background: transparent;
+  background: var(--sand);
+  color: #fff;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: normal;
 }
 
-.hero__canvas {
+/* Background photo — stays at full strength and drifts slower than the page (parallax) */
+.hero__bg {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  background: url('/hero-arches.jpg') center / cover no-repeat;
+  transform: translateY(calc(var(--hero-progress) * 22%)) scale(calc(1 + var(--hero-progress) * 0.04));
+  will-change: transform;
+  animation: heroBgIn 1.6s ease backwards;
 }
 
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 40% 50%, transparent 30%, rgba(8,6,10,0.45) 100%);
-}
-
+/*
+  Only the lower edge blends into the sand of the next section, growing taller
+  as the hero scrolls away. Eased stops avoid a visible band.
+*/
 .hero::after {
   content: '';
   position: absolute;
-  bottom: 0;
   left: 0;
   right: 0;
-  height: 300px;
-  background: linear-gradient(to bottom, transparent, var(--black));
+  bottom: -1px;
+  height: calc(28% + var(--hero-progress) * 32%);
+  background: linear-gradient(
+    to bottom,
+    rgba(222, 212, 194, 0) 0%,
+    rgba(222, 212, 194, 0.08) 20%,
+    rgba(222, 212, 194, 0.28) 45%,
+    rgba(222, 212, 194, 0.62) 72%,
+    rgba(222, 212, 194, 0.9) 90%,
+    var(--sand) 100%
+  );
+  opacity: calc(0.45 + var(--hero-progress) * 0.55);
   pointer-events: none;
-  z-index: 3;
+  z-index: 1;
 }
 
-.hero__content {
-  position: relative;
+.hero__logo,
+.hero__title,
+.hero__subtitle,
+.hero__nav {
+  position: absolute;
   z-index: 2;
-  text-align: center;
+  opacity: calc(1 - var(--hero-progress) * 1.6);
+  translate: 0 calc(var(--hero-progress) * -60px);
+}
+
+/* Figma: x 48, y 0, 223 × 103 */
+.hero__logo {
+  top: 0;
+  left: calc(48 * var(--u));
+  width: calc(223 * var(--u));
+  min-width: 150px;
+  line-height: 0;
+  animation: heroFadeIn 1.4s ease 0.2s backwards;
+}
+
+.hero__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*
+  Storm-gray shine that sweeps across the logo's shape on hover.
+  The 45deg band moving left → right travels bottom-left → top-right.
+*/
+.hero__logo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    45deg,
+    transparent 28%,
+    rgba(74, 82, 94, 0.6) 40%,
+    rgba(112, 120, 133, 0.92) 47%,
+    rgba(214, 218, 224, 0.95) 50%,
+    rgba(112, 120, 133, 0.92) 53%,
+    rgba(74, 82, 94, 0.6) 60%,
+    transparent 72%
+  ) 150% 0 / 250% 100% no-repeat;
+  -webkit-mask: url('/lantern-logo.png') left top / 100% auto no-repeat;
+  mask: url('/lantern-logo.png') left top / 100% auto no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__logo:hover::after,
+.hero__logo:focus-visible::after {
+  animation: logoShine 3s linear infinite;
+}
+
+/* One ~2.2s sweep, then a quiet pause, repeating every 3s while hovered */
+@keyframes logoShine {
+  0%   { background-position: 150% 0; opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  8%   { opacity: 1; }
+  65%  { opacity: 1; }
+  73%  { background-position: -50% 0; opacity: 0; }
+  100% { background-position: -50% 0; opacity: 0; }
+}
+
+/* Text is centered on the frame; Figma positions are the text tops */
+.hero__title,
+.hero__subtitle,
+.hero__nav {
+  left: 50%;
+  top: calc(50% + (var(--top) - 432.5) * var(--u));
+  transform: translateX(-50%);
+  white-space: nowrap;
+  margin: 0;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* Figma: 150px, tracking 7.5px, y 241, drawn ~35px right of center */
+.hero__title {
+  --top: 241;
+  margin-left: calc(35 * var(--u));
+  font-size: calc(150 * var(--u));
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  animation: heroFadeIn 1.6s ease 0.3s backwards;
+}
+
+/* Figma: 40px, tracking 5.2px, y 437 */
+.hero__subtitle {
+  --top: 437;
+  font-size: calc(40 * var(--u));
+  letter-spacing: 0.13em;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  animation: heroFadeIn 1.6s ease 0.6s backwards;
+}
+
+/* Figma: Catalog x 462, Manifesto x 689, Contact x 930; baseline-aligned at y 671 */
+.hero__nav {
+  --top: 666;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  padding: 0 32px;
-  max-width: 700px;
-  animation: heroFadeIn 2s ease forwards;
+  align-items: baseline;
+  margin-left: calc(7 * var(--u));
+  animation: heroFadeIn 1.6s ease 0.9s backwards;
+}
+
+.hero__link {
+  font-size: calc(30 * var(--u));
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+.hero__link + .hero__link {
+  margin-left: calc(98 * var(--u));
+}
+
+.hero__link:nth-child(2) {
+  margin-left: calc(116 * var(--u));
+}
+
+.hero__link--large {
+  font-size: calc(35 * var(--u));
+}
+
+.hero__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0.1em;
+  bottom: 0.08em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.hero__link:hover,
+.hero__link:focus-visible {
+  color: #fff;
+}
+
+.hero__link:hover::after,
+.hero__link:focus-visible::after {
+  transform: scaleX(1);
 }
 
 @keyframes heroFadeIn {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; filter: blur(6px); }
+  to   { filter: blur(0); }
 }
 
-.hero__ornament {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  justify-content: center;
+@keyframes heroBgIn {
+  from { opacity: 0; }
 }
 
-.hero__ornament-line {
-  flex: 1;
-  max-width: 80px;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(200,169,110,0.4), transparent);
+/* Phones: the scaled frame gets too small to read, so stack the content */
+@media (max-width: 720px) {
+  .hero__title,
+  .hero__subtitle,
+  .hero__nav {
+    margin-left: 0;
+  }
+
+  .hero__title {
+    top: 30%;
+    font-size: clamp(2.4rem, 11vw, 4.5rem);
+    text-align: center;
+  }
+
+  .hero__subtitle {
+    top: calc(30% + clamp(2.4rem, 11vw, 4.5rem) * 1.6);
+    font-size: clamp(1rem, 4.6vw, 1.4rem);
+  }
+
+  .hero__nav {
+    top: auto;
+    bottom: 14%;
+  }
+
+  .hero__link,
+  .hero__link--large {
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
+  }
+
+  .hero__link + .hero__link {
+    margin-left: clamp(1.25rem, 7vw, 2.5rem);
+  }
 }
 
-.hero__ornament-symbol {
-  font-size: 0.65rem;
-  color: rgba(200,169,110,0.55);
-  letter-spacing: 0.22em;
-}
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg,
+  .hero__logo,
+  .hero__title,
+  .hero__subtitle,
+  .hero__nav {
+    animation: none;
+    transform: none;
+    translate: none;
+  }
 
-.hero__arabic {
-  font-family: 'Amiri', 'Scheherazade New', Georgia, serif;
-  font-size: clamp(1.8rem, 3.5vw, 3rem);
-  font-weight: 400;
-  line-height: 1.6;
-  direction: rtl;
-  letter-spacing: 0.02em;
-}
+  .hero__logo:hover::after,
+  .hero__logo:focus-visible::after {
+    animation: none;
+  }
 
-.hero__translation {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
-  font-weight: 300;
-  font-style: italic;
-  letter-spacing: 0.06em;
-  color: rgba(200,169,110,0.85);
-}
-
-.hero__surah {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(237,232,247,0.35);
-  margin-top: -4px;
-}
-
-.hero__scroll {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  width: 1px;
-  height: 56px;
-  overflow: hidden;
-}
-
-.hero__scroll span {
-  display: block;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(to bottom, transparent, rgba(200,169,110,0.5));
-  animation: scrollDrop 1.8s ease-in-out infinite;
-}
-
-@keyframes scrollDrop {
-  from { transform: translateY(-100%); opacity: 0; }
-  to   { transform: translateY(100%);  opacity: 0; }
+  .hero__title,
+  .hero__subtitle,
+  .hero__nav {
+    transform: translateX(-50%);
+  }
 }

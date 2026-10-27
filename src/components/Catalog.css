@@ -1,0 +1,47 @@
+.catalog__logo {
+  display: block;
+  height: auto;
+}
+
+.catalog__intro {
+  font-size: calc(30 * var(--u));
+  color: var(--umber);
+}
+
+/* The gallery wrapper only matters for the stacked layout */
+.catalog__gallery {
+  display: contents;
+}
+
+@media (max-width: 900px) {
+  .catalog {
+    padding-top: 32px;
+  }
+
+  .catalog__logo {
+    order: -2;
+    width: 170px;
+  }
+
+  .catalog__title {
+    order: -1;
+    align-self: flex-end;
+    margin-top: 28px;
+  }
+
+  .catalog__intro {
+    font-size: 1.3rem;
+    line-height: 1.4;
+    margin-top: 28px;
+  }
+
+  .catalog__gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .catalog__gallery > :first-child {
+    grid-column: 1 / -1;
+  }
+}
